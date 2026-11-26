@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Books REST API - Exercise 05</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      color: #0f172a;
+      margin-top: 0;
+      font-size: 2rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.75rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-right: 0.5rem;
+    }
+    .badge.get { background-color: #dbeafe; color: #1e40af; }
+    .badge.post { background-color: #dcfce7; color: #166534; }
+    .badge.delete { background-color: #fee2e2; color: #991b1b; }
+    .endpoint-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .endpoint-card h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+    }
+    code {
+      background-color: #f1f5f9;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      color: #0f172a;
+    }
+    pre {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.875rem;
+    }
+    a.button {
+      display: inline-block;
+      background-color: #2563eb;
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 500;
+      margin-top: 1rem;
+      transition: background-color 0.2s;
+    }
+    a.button:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📚 Books REST API</h1>
+    <p>Bienvenido a la API REST de gestión de libros del <strong>Ejercicio 05</strong> (Desarrollo de Sistemas Web).</p>
+
+    <h2>Endpoints disponibles</h2>
+
+    <div class="endpoint-card">
+      <h3><span class="badge get">GET</span> <code>/books</code></h3>
+      <p>Devuelve el listado completo de libros almacenados en memoria (Status <code>200 OK</code>).</p>
+      <a class="button" href="/books" target="_blank">Ver libros en JSON</a>
+    </div>
+
+    <div class="endpoint-card">
+      <h3><span class="badge get">GET</span> <code>/books/:id</code></h3>
+      <p>Devuelve un libro específico por su identificador. Si no existe devuelve <code>404 Not Found</code> con <code>{ "error": "book not found" }</code>.</p>
+    </div>
+
+    <div class="endpoint-card">
+      <h3><span class="badge post">POST</span> <code>/books</code></h3>
+      <p>Crea un nuevo libro. Requiere un cuerpo en formato JSON con <code>title</code> y <code>author</code>. Devuelve <code>201 Created</code> con el libro creado, o <code>400 Bad Request</code> con <code>{ "error": "title or author missing" }</code> si faltan campos.</p>
+      <pre>{
+  "title": "Clean Code",
+  "author": "Robert C. Martin"
+}</pre>
+    </div>
+
+    <div class="endpoint-card">
+      <h3><span class="badge delete">DELETE</span> <code>/books/:id</code></h3>
+      <p>Elimina el libro con el identificador indicado. Devuelve <code>204 No Content</code> si se eliminó con éxito, o <code>404 Not Found</code> si el libro no existe.</p>
+    </div>
+
+    <h2>Rutas no encontradas</h2>
+    <p>Cualquier petición a una ruta no definida devuelve <code>404 Not Found</code> con el mensaje <code>{ "error": "unknown endpoint" }</code>.</p>
+  </div>
+</body>
+</html>

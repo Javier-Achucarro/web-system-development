@@ -20,13 +20,24 @@ web-system-development/
 │   │   │   └── images/
 │   │   └── src/
 │   │       └── style.css
-│   └── 03/
-│       ├── index.html
+│   ├── 03/
+│   │   ├── index.html
+│   │   ├── package.json
+│   │   └── src/
+│   │       ├── calculations.js
+│   │       ├── main.js
+│   │       └── style.css
+│   ├── 04/
+│   │   ├── package.json
+│   │   ├── index.html
+│   │   └── src/
+│   └── 05/
 │       ├── package.json
-│       └── src/
-│           ├── calculations.js
-│           ├── main.js
-│           └── style.css
+│       ├── index.js
+│       ├── public/
+│       │   └── index.html
+│       └── requests/
+│           └── books.http
 └── project/
 ```
 
@@ -62,3 +73,24 @@ npm run dev
 ```
 
 Después abre http://localhost:5173
+
+## Ejecutar el ejercicio 04
+
+```
+cd exercises/04
+npm install
+npm run dev
+```
+
+Después abre http://localhost:5173
+
+## Ejecutar el ejercicio 05 (Books REST API)
+
+```
+cd exercises/05
+npm install
+npm run dev
+```
+
+Después abre http://localhost:3000 para la página de bienvenida o http://localhost:3000/books para la API.
+
