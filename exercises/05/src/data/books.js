@@ -1,6 +1,4 @@
-// "Base de datos" en memoria: el array y las funciones que lo leen y modifican.
-// Las variables importadas no se pueden reasignar desde otro archivo,
-// por eso los cambios en `books` se hacen aquí dentro.
+
 
 let books = [
   { id: '1', title: 'Clean Code', author: 'Robert C. Martin' },

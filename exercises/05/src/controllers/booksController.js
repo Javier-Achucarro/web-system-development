@@ -16,7 +16,7 @@ export const getBook = (request, response) => {
 }
 
 export const createBook = (request, response) => {
-  const body = request.body
+  const body = request.body || {}
 
   if (!body.title || !body.author) {
     return response.status(400).json({ error: 'title or author missing' })
