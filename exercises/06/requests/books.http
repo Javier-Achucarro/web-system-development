@@ -1,0 +1,65 @@
+### 1. Obtener todos los libros (200)
+GET http://localhost:3000/books
+
+### 2. Obtener un libro existente (200)
+GET http://localhost:3000/books/1
+
+### 3. Libro inexistente (404)
+GET http://localhost:3000/books/999
+
+### 4. Id no numérico (400)
+GET http://localhost:3000/books/abc
+
+### 5. Crear un libro (201)
+POST http://localhost:3000/books
+Content-Type: application/json
+
+{
+  "title": "Refactoring",
+  "author": "Martin Fowler",
+  "year": 1999
+}
+
+### 6. Título vacío (400)
+POST http://localhost:3000/books
+Content-Type: application/json
+
+{
+  "title": "",
+  "author": "Martin Fowler",
+  "year": 1999
+}
+
+### 7. Año no entero (400)
+POST http://localhost:3000/books
+Content-Type: application/json
+
+{
+  "title": "Refactoring",
+  "author": "Martin Fowler",
+  "year": "1999"
+}
+
+### 8. Falta el autor (400)
+POST http://localhost:3000/books
+Content-Type: application/json
+
+{
+  "title": "Libro sin autor",
+  "year": 2020
+}
+
+### 9. JSON mal escrito (400)
+POST http://localhost:3000/books
+Content-Type: application/json
+
+{ "title": "roto",
+
+### 10. Borrar un libro existente (204)
+DELETE http://localhost:3000/books/2
+
+### 11. Borrar un libro inexistente (404)
+DELETE http://localhost:3000/books/999
+
+### 12. Ruta desconocida (404)
+GET http://localhost:3000/unknown
