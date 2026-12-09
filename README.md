@@ -42,7 +42,7 @@ web-system-development/
 ```
 
 - `exercises/` — una carpeta por cada ejercicio del curso.
-- `project/` — los archivos del proyecto principal.
+- `project/` — proyecto final **Mi Biblioteca** (frontend React + backend Express + PostgreSQL). Instrucciones en [project/README.md](project/README.md).
 
 ## Ejecutar el ejercicio 01
 
