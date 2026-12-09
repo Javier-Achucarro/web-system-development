@@ -1,0 +1,113 @@
+# Peticiones de prueba (extensión REST Client de VS Code)
+# Ejecuta primero el login: el token se guarda solo y lo usan las demás
+
+@baseUrl = http://localhost:3001/api
+
+### Registro (201)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "username": "carol",
+  "email": "carol@example.com",
+  "password": "Password123"
+}
+
+### Registro con contraseña débil (400)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "username": "dave",
+  "email": "dave@example.com",
+  "password": "abc"
+}
+
+### Registro con usuario repetido (409)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "email": "otra@example.com",
+  "password": "Password123"
+}
+
+### Login (200) → guarda el token
+# @name login
+POST {{baseUrl}}/users/login
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "password": "Password123"
+}
+
+### Login con contraseña incorrecta (401)
+POST {{baseUrl}}/users/login
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "password": "Incorrecta1"
+}
+
+### Mis libros (200)
+GET {{baseUrl}}/books
+Authorization: Bearer {{login.response.body.token}}
+
+### Sin token (401)
+GET {{baseUrl}}/books
+
+### Un libro (200)
+GET {{baseUrl}}/books/1
+Authorization: Bearer {{login.response.body.token}}
+
+### Libro de otro usuario (404)
+GET {{baseUrl}}/books/4
+Authorization: Bearer {{login.response.body.token}}
+
+### Crear libro (201)
+POST {{baseUrl}}/books
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "title": "Dune",
+  "author": "Frank Herbert",
+  "year": 1965,
+  "status": "pendiente",
+  "rating": null
+}
+
+### Crear libro no válido (400)
+POST {{baseUrl}}/books
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "title": "",
+  "author": "Frank Herbert",
+  "year": "1965",
+  "status": "otro"
+}
+
+### Editar libro (200)
+PUT {{baseUrl}}/books/2
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "title": "The Pragmatic Programmer",
+  "author": "Andrew Hunt y David Thomas",
+  "year": 1999,
+  "status": "leido",
+  "rating": 5
+}
+
+### Borrar libro (204)
+DELETE {{baseUrl}}/books/3
+Authorization: Bearer {{login.response.body.token}}
+
+### Ruta desconocida (404)
+GET {{baseUrl}}/nada
