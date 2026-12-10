@@ -1,0 +1,17 @@
+{
+  "name": "exercise-07",
+  "version": "1.0.0",
+  "description": "Token-based authentication API using Express, bcrypt and jsonwebtoken",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node --env-file=.env index.js",
+    "dev": "node --env-file=.env --watch index.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "zod": "^4.0.0"
+  }
+}

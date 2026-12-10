@@ -31,13 +31,24 @@ web-system-development/
 │   │   ├── package.json
 │   │   ├── index.html
 │   │   └── src/
-│   └── 05/
+│   ├── 05/
+│   │   ├── package.json
+│   │   ├── index.js
+│   │   ├── public/
+│   │   │   └── index.html
+│   │   └── requests/
+│   │       └── books.http
+│   └── 07/
 │       ├── package.json
 │       ├── index.js
-│       ├── public/
-│       │   └── index.html
+│       ├── .env.example
+│       ├── controllers/
+│       ├── middlewares/
+│       ├── models/
+│       ├── routes/
+│       ├── schemas/
 │       └── requests/
-│           └── books.http
+│           └── auth.http
 └── project/
 ```
 
@@ -93,4 +104,15 @@ npm run dev
 ```
 
 Después abre http://localhost:3000 para la página de bienvenida o http://localhost:3000/books para la API.
+
+## Ejecutar el ejercicio 07 (Autenticación con JWT)
+
+```
+cd exercises/07
+npm install
+cp .env.example .env   # y pon en SECRET una cadena larga y aleatoria
+npm run dev
+```
+
+La API escucha en http://localhost:3000 con los endpoints `POST /signup`, `POST /login` y `GET /profile` (este último necesita `Authorization: Bearer <token>`). Hay peticiones de ejemplo en [exercises/07/requests/auth.http](exercises/07/requests/auth.http).
 

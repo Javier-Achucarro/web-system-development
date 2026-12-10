@@ -1,0 +1,81 @@
+### 1. Registrar un usuario (201)
+POST http://localhost:3000/signup
+Content-Type: application/json
+
+{
+  "username": "javier",
+  "password": "Probando1234"
+}
+
+### 2. Usuario ya existente (409)
+POST http://localhost:3000/signup
+Content-Type: application/json
+
+{
+  "username": "javier",
+  "password": "Probando1234"
+}
+
+### 3. Username demasiado corto (400)
+POST http://localhost:3000/signup
+Content-Type: application/json
+
+{
+  "username": "ja",
+  "password": "Probando1234"
+}
+
+### 4. Password demasiado corta (400)
+POST http://localhost:3000/signup
+Content-Type: application/json
+
+{
+  "username": "pepe",
+  "password": "123"
+}
+
+### 5. Login correcto (200) -> copia el token de la respuesta
+# @name login
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "username": "javier",
+  "password": "Probando1234"
+}
+
+### 6. Password incorrecta (401)
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "username": "javier",
+  "password": "incorrecta"
+}
+
+### 7. Usuario inexistente (401)
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "username": "nadie",
+  "password": "Probando1234"
+}
+
+### 8. Perfil con token válido (200)
+GET http://localhost:3000/profile
+Authorization: Bearer {{login.response.body.token}}
+
+### 9. Perfil sin token (401)
+GET http://localhost:3000/profile
+
+### 10. Token sin firma, alg "none" (401)
+GET http://localhost:3000/profile
+Authorization: Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJpZCI6MSwidXNlcm5hbWUiOiJqYXZpZXIifQ.
+
+### 11. Token mal formado (401)
+GET http://localhost:3000/profile
+Authorization: Bearer abc
+
+### 12. Ruta desconocida (404)
+GET http://localhost:3000/unknown
